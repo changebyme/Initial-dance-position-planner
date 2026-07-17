@@ -1,0 +1,596 @@
+#root {
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  color: #0f172a;
+}
+
+/* ========================
+   顶部标题
+======================== */
+
+.app-header {
+  width: min(100%, 1420px);
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.project-title-area {
+  min-width: 260px;
+}
+
+.project-title-input {
+  width: min(420px, 100%);
+  padding: 2px 0 6px;
+  color: #0f172a;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  outline: none;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.project-title-input:hover,
+.project-title-input:focus {
+  border-bottom-color: #93c5fd;
+}
+
+.project-title-area p {
+  margin: 4px 0 0;
+  color: #64748b;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-button input {
+  display: none;
+}
+
+/* ========================
+   通用面板
+======================== */
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow:
+    0 8px 24px
+    rgba(15, 23, 42, 0.07);
+}
+
+.status-pill {
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-saved {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.status-unsaved {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+/* ========================
+   播放控制
+======================== */
+
+.playback-panel {
+  width: min(100%, 1420px);
+  margin: 0 auto 16px;
+  padding: 14px 16px;
+}
+
+.playback-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.progress-row {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns:
+    28px minmax(160px, 1fr) 40px;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.progress-row input[type='range'] {
+  width: 100%;
+  accent-color: #2563eb;
+}
+
+.current-beat {
+  margin-left: auto;
+  padding: 9px 13px;
+  border-radius: 999px;
+  color: #1d4ed8;
+  background: #dbeafe;
+  font-weight: 700;
+}
+
+/* ========================
+   编辑器主布局
+======================== */
+
+.workspace-grid {
+  width: min(100%, 1420px);
+  margin: 0 auto 16px;
+  display: grid;
+  grid-template-columns:
+    230px minmax(0, 840px) 250px;
+  justify-content: center;
+  align-items: start;
+  gap: 16px;
+}
+
+.sidebar {
+  padding: 16px;
+}
+
+.panel-heading {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-heading h2,
+.stage-header h2,
+.timeline-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.panel-heading p,
+.stage-header p,
+.timeline-header p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* ========================
+   输入和按钮
+======================== */
+
+.field {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input,
+.add-dancer-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+}
+
+.field input:focus,
+.add-dancer-form input:focus {
+  border-color: #2563eb;
+  box-shadow:
+    0 0 0 3px
+    rgba(37, 99, 235, 0.12);
+}
+
+.compact-field {
+  width: 102px;
+  margin: 0;
+}
+
+.button {
+  min-height: 38px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition:
+    transform 0.12s ease,
+    filter 0.12s ease,
+    background 0.12s ease;
+}
+
+.button:not(:disabled):hover {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+}
+
+.button-primary {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+.button-success {
+  color: #ffffff;
+  background: #0f766e;
+}
+
+.button-warning {
+  color: #ffffff;
+  background: #f59e0b;
+}
+
+.button-secondary {
+  color: #334155;
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.button-danger {
+  color: #b91c1c;
+  background: #ffffff;
+  border-color: #fecaca;
+}
+
+.button-danger:not(:disabled):hover {
+  background: #fef2f2;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* ========================
+   左侧舞者管理
+======================== */
+
+.add-dancer-form {
+  display: grid;
+  gap: 8px;
+}
+
+.dancer-list {
+  max-height: 465px;
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.dancer-card {
+  min-width: 0;
+  padding: 9px;
+  display: grid;
+  grid-template-columns:
+    14px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.dancer-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.dancer-information {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dancer-information strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.dancer-information span {
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.icon-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.delete-button {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+/* ========================
+   舞台
+======================== */
+
+.stage-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.stage-header {
+  min-height: 64px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #475569;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toggle-label input {
+  accent-color: #2563eb;
+}
+
+.stage-scroll {
+  width: 100%;
+  overflow: auto;
+  background: #e2e8f0;
+}
+
+/* ========================
+   右侧设置
+======================== */
+
+.right-sidebar {
+  display: grid;
+  gap: 10px;
+}
+
+.right-panel-divider {
+  height: 1px;
+  margin: 4px 0;
+  background: #e2e8f0;
+}
+
+.information-box {
+  padding: 12px;
+  color: #475569;
+  background: #f8fafc;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.information-box strong {
+  color: #0f172a;
+}
+
+.information-box p {
+  margin: 7px 0 0;
+}
+
+/* ========================
+   时间轴
+======================== */
+
+.timeline-panel {
+  width: min(100%, 1420px);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.timeline-header {
+  margin-bottom: 14px;
+}
+
+.timeline-track {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+}
+
+.timeline-item-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.keyframe-card {
+  width: 170px;
+  min-height: 102px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.keyframe-card:hover {
+  transform: translateY(-2px);
+  border-color: #60a5fa;
+}
+
+.keyframe-card-selected {
+  background: #eff6ff;
+  border: 2px solid #2563eb;
+}
+
+.keyframe-card strong {
+  width: 100%;
+  margin: 5px 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keyframe-card button {
+  margin-top: auto;
+  padding: 4px 8px;
+  color: #dc2626;
+  background: #fee2e2;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.keyframe-beat {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.timeline-arrow {
+  width: 54px;
+  height: 2px;
+  margin: 0 10px;
+  position: relative;
+  background: #94a3b8;
+}
+
+.timeline-arrow span {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  width: 0;
+  height: 0;
+  border-top:
+    5px solid transparent;
+  border-bottom:
+    5px solid transparent;
+  border-left:
+    8px solid #94a3b8;
+}
+
+.empty-message {
+  padding: 20px 10px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ========================
+   响应式布局
+======================== */
+
+@media (max-width: 1200px) {
+  .workspace-grid {
+    grid-template-columns:
+      220px minmax(0, 1fr);
+  }
+
+  .right-sidebar {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .left-sidebar,
+  .stage-panel,
+  .right-sidebar {
+    grid-column: auto;
+  }
+
+  .current-beat {
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .compact-field {
+    width: calc(50% - 5px);
+  }
+
+  .project-title-input {
+    font-size: 23px;
+  }
+}

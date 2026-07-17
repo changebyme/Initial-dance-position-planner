@@ -1,0 +1,29 @@
+:root {
+  font-family:
+    Inter,
+    Arial,
+    "Microsoft YaHei",
+    sans-serif;
+  color: #0f172a;
+  background: #f1f5f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+input,
+button {
+  font-family: inherit;
+}
