@@ -1,6 +1,4 @@
-from pathlib import Path
-
-readme = """# Dance Position Planner
+### Dance Position Planner
 
 一个用于编排舞蹈站位、设置关键帧、查看移动路线，并将舞者动画与音乐节拍同步的网页应用。
 
@@ -339,8 +337,3 @@ JSON 文件包含：
 当前版本不会自动把舞蹈项目或音乐上传到服务器。
 
 项目数据默认保存在用户自己的浏览器中。用户选择的音乐文件也只在本地浏览器中读取。
-"""
-
-path = Path("/mnt/data/README.md")
-path.write_text(readme, encoding="utf-8")
-print(path)
