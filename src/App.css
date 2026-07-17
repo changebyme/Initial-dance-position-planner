@@ -24,10 +24,6 @@ input:disabled {
   color: #0f172a;
 }
 
-/* ========================
-   顶部标题
-======================== */
-
 .app-header {
   width: min(100%, 1420px);
   margin: 0 auto 16px;
@@ -81,17 +77,11 @@ input:disabled {
   display: none;
 }
 
-/* ========================
-   通用面板
-======================== */
-
 .panel {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
-  box-shadow:
-    0 8px 24px
-    rgba(15, 23, 42, 0.07);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
 }
 
 .status-pill {
@@ -112,10 +102,6 @@ input:disabled {
   background: #fef3c7;
 }
 
-/* ========================
-   播放控制
-======================== */
-
 .playback-panel {
   width: min(100%, 1420px);
   margin: 0 auto 16px;
@@ -132,8 +118,7 @@ input:disabled {
 .progress-row {
   margin-top: 12px;
   display: grid;
-  grid-template-columns:
-    28px minmax(160px, 1fr) 40px;
+  grid-template-columns: 28px minmax(160px, 1fr) 40px;
   align-items: center;
   gap: 8px;
   color: #64748b;
@@ -154,16 +139,11 @@ input:disabled {
   font-weight: 700;
 }
 
-/* ========================
-   编辑器主布局
-======================== */
-
 .workspace-grid {
   width: min(100%, 1420px);
   margin: 0 auto 16px;
   display: grid;
-  grid-template-columns:
-    230px minmax(0, 840px) 250px;
+  grid-template-columns: 250px minmax(0, 840px) 250px;
   justify-content: center;
   align-items: start;
   gap: 16px;
@@ -195,10 +175,6 @@ input:disabled {
   font-size: 13px;
 }
 
-/* ========================
-   输入和按钮
-======================== */
-
 .field {
   margin-bottom: 12px;
   display: flex;
@@ -213,7 +189,8 @@ input:disabled {
 }
 
 .field input,
-.add-dancer-form input {
+.add-dancer-form input,
+.rename-input {
   width: 100%;
   min-width: 0;
   padding: 9px 10px;
@@ -225,11 +202,10 @@ input:disabled {
 }
 
 .field input:focus,
-.add-dancer-form input:focus {
+.add-dancer-form input:focus,
+.rename-input:focus {
   border-color: #2563eb;
-  box-shadow:
-    0 0 0 3px
-    rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 .compact-field {
@@ -244,9 +220,7 @@ input:disabled {
   border-radius: 8px;
   cursor: pointer;
   font-weight: 700;
-  transition:
-    transform 0.12s ease,
-    filter 0.12s ease,
+  transition: transform 0.12s ease, filter 0.12s ease,
     background 0.12s ease;
 }
 
@@ -290,10 +264,6 @@ input:disabled {
   width: 100%;
 }
 
-/* ========================
-   左侧舞者管理
-======================== */
-
 .add-dancer-form {
   display: grid;
   gap: 8px;
@@ -311,8 +281,7 @@ input:disabled {
   min-width: 0;
   padding: 9px;
   display: grid;
-  grid-template-columns:
-    14px minmax(0, 1fr) 28px;
+  grid-template-columns: 14px minmax(0, 1fr) 28px 28px;
   align-items: center;
   gap: 8px;
   background: #f8fafc;
@@ -337,12 +306,19 @@ input:disabled {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 14px;
+  cursor: text;
 }
 
 .dancer-information span {
   margin-top: 2px;
   color: #64748b;
   font-size: 11px;
+}
+
+.rename-input {
+  padding: 5px 7px;
+  border-color: #60a5fa;
+  border-radius: 6px;
 }
 
 .icon-button {
@@ -352,18 +328,29 @@ input:disabled {
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1;
+}
+
+.edit-button {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.save-button {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.cancel-button {
+  color: #475569;
+  background: #e2e8f0;
 }
 
 .delete-button {
   color: #dc2626;
   background: #fee2e2;
 }
-
-/* ========================
-   舞台
-======================== */
 
 .stage-panel {
   min-width: 0;
@@ -400,10 +387,6 @@ input:disabled {
   background: #e2e8f0;
 }
 
-/* ========================
-   右侧设置
-======================== */
-
 .right-sidebar {
   display: grid;
   gap: 10px;
@@ -431,10 +414,6 @@ input:disabled {
 .information-box p {
   margin: 7px 0 0;
 }
-
-/* ========================
-   时间轴
-======================== */
 
 .timeline-panel {
   width: min(100%, 1420px);
@@ -470,9 +449,7 @@ input:disabled {
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    background 0.15s ease,
+  transition: border-color 0.15s ease, background 0.15s ease,
     transform 0.15s ease;
 }
 
@@ -524,12 +501,9 @@ input:disabled {
   right: -2px;
   width: 0;
   height: 0;
-  border-top:
-    5px solid transparent;
-  border-bottom:
-    5px solid transparent;
-  border-left:
-    8px solid #94a3b8;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #94a3b8;
 }
 
 .empty-message {
@@ -539,63 +513,6 @@ input:disabled {
   font-size: 13px;
 }
 
-/* ========================
-   响应式布局
-======================== */
-
-@media (max-width: 1200px) {
-  .workspace-grid {
-    grid-template-columns:
-      220px minmax(0, 1fr);
-  }
-
-  .right-sidebar {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 900px) {
-  .app-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .header-actions {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 760px) {
-  .app-shell {
-    padding: 12px;
-  }
-
-  .workspace-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .left-sidebar,
-  .stage-panel,
-  .right-sidebar {
-    grid-column: auto;
-  }
-
-  .current-beat {
-    width: 100%;
-    margin-left: 0;
-    text-align: center;
-  }
-
-  .compact-field {
-    width: calc(50% - 5px);
-  }
-
-  .project-title-input {
-    font-size: 23px;
-  }
-}
-
-/* 音乐上传与节拍同步 */
 .music-panel {
   width: min(100%, 1420px);
   margin: 0 auto 16px;
@@ -680,12 +597,58 @@ input:disabled {
   line-height: 1.5;
 }
 
+@media (max-width: 1200px) {
+  .workspace-grid {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .right-sidebar {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 900px) {
+  .app-header,
   .music-panel-heading {
+    align-items: flex-start;
     flex-direction: column;
+  }
+
+  .header-actions {
+    justify-content: flex-start;
   }
 
   .music-settings-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .left-sidebar,
+  .stage-panel,
+  .right-sidebar {
+    grid-column: auto;
+  }
+
+  .current-beat {
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .compact-field {
+    width: calc(50% - 5px);
+  }
+
+  .project-title-input {
+    font-size: 23px;
   }
 }

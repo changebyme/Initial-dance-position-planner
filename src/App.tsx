@@ -297,6 +297,11 @@ function App() {
     initialProject?.keyframes ?? cloneInitialKeyframes(),
   )
   const [newDancerName, setNewDancerName] = useState('')
+  const [editingDancerId, setEditingDancerId] = useState<
+    number | null
+  >(null)
+  const [editingDancerName, setEditingDancerName] =
+    useState('')
   const [currentBeat, setCurrentBeat] = useState(
     initialProject?.currentBeat ?? 0,
   )
@@ -840,6 +845,58 @@ function App() {
     setHasUnsavedChanges(true)
   }
 
+  const startEditingDancerName = (dancer: Dancer) => {
+    if (isPlaying) {
+      return
+    }
+
+    setEditingDancerId(dancer.id)
+    setEditingDancerName(dancer.name)
+  }
+
+  const cancelEditingDancerName = () => {
+    setEditingDancerId(null)
+    setEditingDancerName('')
+  }
+
+  const saveEditedDancerName = () => {
+    if (editingDancerId === null) {
+      return
+    }
+
+    const trimmedName = editingDancerName.trim()
+
+    if (trimmedName === '') {
+      window.alert('舞者姓名不能为空。')
+      return
+    }
+
+    const hasSameName = dancers.some(
+      (dancer) =>
+        dancer.id !== editingDancerId &&
+        dancer.name === trimmedName,
+    )
+
+    if (hasSameName) {
+      window.alert('已经存在同名舞者。')
+      return
+    }
+
+    setDancers((previousDancers) =>
+      previousDancers.map((dancer) =>
+        dancer.id === editingDancerId
+          ? {
+              ...dancer,
+              name: trimmedName,
+            }
+          : dancer,
+      ),
+    )
+
+    setEditingDancerId(null)
+    setEditingDancerName('')
+  }
+
   const deleteDancer = (id: number, name: string) => {
     const shouldDelete = window.confirm(
       `确定要删除舞者“${name}”吗？`,
@@ -864,6 +921,10 @@ function App() {
         }
       }),
     )
+
+    if (editingDancerId === id) {
+      cancelEditingDancerName()
+    }
 
     setHasUnsavedChanges(true)
   }
@@ -1386,24 +1447,92 @@ function App() {
                   />
 
                   <div className="dancer-information">
-                    <strong>{dancer.name}</strong>
-                    <span>
-                      X {(dancer.x / CELL_SIZE).toFixed(1)}，Y{' '}
-                      {(dancer.y / CELL_SIZE).toFixed(1)}
-                    </span>
+                    {editingDancerId === dancer.id ? (
+                      <input
+                        className="rename-input"
+                        type="text"
+                        value={editingDancerName}
+                        autoFocus
+                        disabled={isPlaying}
+                        onChange={(event) => {
+                          setEditingDancerName(event.target.value)
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') {
+                            saveEditedDancerName()
+                          }
+
+                          if (event.key === 'Escape') {
+                            cancelEditingDancerName()
+                          }
+                        }}
+                      />
+                    ) : (
+                      <>
+                        <strong
+                          title="双击修改姓名"
+                          onDoubleClick={() => {
+                            startEditingDancerName(dancer)
+                          }}
+                        >
+                          {dancer.name}
+                        </strong>
+                        <span>
+                          X {(dancer.x / CELL_SIZE).toFixed(1)}，Y{' '}
+                          {(dancer.y / CELL_SIZE).toFixed(1)}
+                        </span>
+                      </>
+                    )}
                   </div>
 
-                  <button
-                    type="button"
-                    className="icon-button delete-button"
-                    disabled={isPlaying}
-                    title="删除舞者"
-                    onClick={() => {
-                      deleteDancer(dancer.id, dancer.name)
-                    }}
-                  >
-                    ×
-                  </button>
+                  {editingDancerId === dancer.id ? (
+                    <>
+                      <button
+                        type="button"
+                        className="icon-button save-button"
+                        disabled={isPlaying}
+                        title="保存姓名"
+                        onClick={saveEditedDancerName}
+                      >
+                        ✓
+                      </button>
+
+                      <button
+                        type="button"
+                        className="icon-button cancel-button"
+                        title="取消修改"
+                        onClick={cancelEditingDancerName}
+                      >
+                        ×
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        className="icon-button edit-button"
+                        disabled={isPlaying}
+                        title="修改姓名"
+                        onClick={() => {
+                          startEditingDancerName(dancer)
+                        }}
+                      >
+                        ✎
+                      </button>
+
+                      <button
+                        type="button"
+                        className="icon-button delete-button"
+                        disabled={isPlaying}
+                        title="删除舞者"
+                        onClick={() => {
+                          deleteDancer(dancer.id, dancer.name)
+                        }}
+                      >
+                        ×
+                      </button>
+                    </>
+                  )}
                 </div>
               ))
             )}
