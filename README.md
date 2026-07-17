@@ -1,32 +1,346 @@
-# React + TypeScript + Vite
+from pathlib import Path
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+readme = """# Dance Position Planner
 
-Currently, two official plugins are available:
+一个用于编排舞蹈站位、设置关键帧、查看移动路线，并将舞者动画与音乐节拍同步的网页应用。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 在线访问
 
-## React Compiler
+https://changebyme.github.io/Initial-dance-position-planner/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 主要功能
 
-## Expanding the Oxlint configuration
+- 创建、删除和修改舞者姓名
+- 在 14 × 10 的舞台网格上安排站位
+- 舞者位置自动吸附到 0.5 格
+- 在不同拍数保存站位关键帧
+- 自动计算关键帧之间的移动路线
+- 按 BPM 播放舞者移动动画
+- 上传本地音乐并进行节拍同步
+- 设置音乐中第 0 拍的起始时间
+- 显示或隐藏舞者运动路线
+- 自动保存当前浏览器中的项目
+- 导入和导出 JSON 项目文件
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+# 用户指南
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## 1. 创建或修改项目名称
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+网页顶部显示项目名称。点击项目名称后，可以直接输入新的名称。
+
+项目名称会随项目数据一起自动保存，也会包含在导出的 JSON 文件中。
+
+## 2. 添加舞者
+
+在页面左侧的“舞者”区域：
+
+1. 输入舞者姓名。
+2. 点击“添加舞者”。
+3. 新舞者会出现在舞者列表和舞台上。
+
+输入姓名后，也可以按 Enter 添加。
+
+## 3. 修改舞者姓名
+
+在舞者列表中：
+
+1. 点击舞者旁边的铅笔按钮，或双击舞者姓名。
+2. 输入新的姓名。
+3. 点击 ✓ 或按 Enter 保存。
+4. 点击 × 或按 Esc 取消。
+
+修改姓名不会影响该舞者已经保存的关键帧和运动路线。
+
+## 4. 删除舞者
+
+点击舞者列表中对应的删除按钮。
+
+确认后，该舞者会同时从以下内容中移除：
+
+- 当前舞台
+- 舞者列表
+- 所有关键帧
+- 运动路线
+
+删除操作不能直接撤销。重要项目建议提前导出备份。
+
+## 5. 调整舞者站位
+
+用鼠标拖动舞台上的舞者。
+
+舞台参数：
+
+- 横向：14 格
+- 纵向：10 格
+- 吸附精度：0.5 格
+
+舞者可以停留在 1.0、1.5、2.0、2.5 等位置，并且不能被拖出舞台边界。
+
+左侧舞者列表会显示每个人当前的 X、Y 坐标。
+
+## 6. 保存初始站位
+
+建议先保存第 0 拍的初始站位：
+
+1. 将“当前拍数”设置为 0。
+2. 摆放所有舞者。
+3. 在右侧输入站位名称，例如“初始站位”。
+4. 点击“保存当前站位”。
+
+保存后，页面下方的时间轴会出现一个关键帧。
+
+## 7. 添加一个八拍
+
+一个八拍可以用相隔 8 拍的两个关键帧表示。
+
+例如：
+
+| 拍数 | 站位名称 |
+|---:|---|
+| 0 | 初始站位 |
+| 8 | 第一个八拍结束 |
+| 16 | 第二个八拍结束 |
+| 24 | 第三个八拍结束 |
+
+添加第一个八拍：
+
+1. 保存第 0 拍的初始站位。
+2. 将“当前拍数”改为 8。
+3. 调整所有舞者的位置。
+4. 输入“第一个八拍结束”。
+5. 点击“保存当前站位”。
+
+系统会自动计算第 0 拍到第 8 拍之间的移动过程。
+
+## 8. 添加八拍中的中间站位
+
+可以在一个八拍内加入更多关键帧，例如：
+
+| 拍数 | 说明 |
+|---:|---|
+| 8 | 第二段开始 |
+| 12 | 中间站位 |
+| 16 | 第二段结束 |
+
+播放时，舞者会依次经过第 8、12 和 16 拍的位置。
+
+这适合设计转向、绕行、临时停顿或复杂队形变化。
+
+## 9. 修改已有关键帧
+
+1. 点击页面下方的关键帧卡片。
+2. 调整舞者位置。
+3. 保持当前拍数不变。
+4. 点击“保存当前站位”。
+
+系统会覆盖同一拍数上的原关键帧。
+
+## 10. 删除关键帧
+
+在时间轴中找到关键帧卡片，点击“删除”。
+
+删除后，相邻关键帧会重新连接，路线也会重新计算。
+
+## 11. 播放舞者移动
+
+顶部播放区域包含：
+
+- 播放
+- 暂停
+- 回到开始
+- 当前拍数
+- BPM
+- 进度条
+
+点击“播放”后，舞者会在关键帧之间平滑移动。
+
+例如 120 BPM 时，每拍约为 0.5 秒，一个八拍约为 4 秒。
+
+## 12. 使用时间进度条
+
+拖动顶部进度条，可以查看任意拍数下的舞者位置。
+
+例如拖到第 4 拍时，系统会自动计算第 0 拍和第 8 拍之间的中间位置。
+
+在非关键帧拍数调整舞者并保存，会创建新的关键帧。
+
+## 13. 显示或隐藏运动路线
+
+舞台右上方有“显示路线”选项。
+
+开启后，会显示每个舞者经过各关键帧的路线。舞者较多、画面拥挤时，可以关闭路线显示。
+
+# 音乐与节拍同步
+
+## 14. 上传音乐
+
+点击“上传音乐”，选择本地音频文件。
+
+建议优先使用：
+
+- MP3
+- WAV
+- M4A
+
+音乐文件只在当前浏览器中临时读取，不会自动上传到 GitHub 或服务器。
+
+## 15. 设置音乐 BPM
+
+把 BPM 设置为歌曲的实际 BPM。
+
+例如歌曲为 128 BPM，就在 BPM 输入框中填写 128。
+
+## 16. 设置第 0 拍的音乐时间
+
+部分歌曲在正式节拍前有前奏。
+
+例如第一拍从音乐第 2.4 秒开始，就把“第 0 拍在音乐中的时间”设置为 2.4。
+
+此时，舞蹈第 0 拍会对应音乐第 2.4 秒。
+
+## 17. 音乐文件的保存限制
+
+音乐文件本身不会保存在：
+
+- JSON 项目文件
+- 浏览器自动存档
+- GitHub 仓库
+- GitHub Pages
+
+刷新网页或更换设备后，需要重新选择音乐。
+
+分享项目时，建议同时发送：
+
+- 舞蹈项目 JSON 文件
+- 对应的音乐文件
+
+# 项目保存
+
+## 18. 自动保存
+
+网页会把项目自动保存在浏览器的 localStorage 中。
+
+自动保存通常包括：
+
+- 项目名称
+- 舞者姓名、颜色和位置
+- 所有关键帧
+- BPM
+- 当前拍数
+- 路线显示设置
+
+自动保存是每个用户、每台设备、每个浏览器分别保存的。
+
+因此：
+
+- 不同用户的数据互不影响
+- 不同电脑的数据互不影响
+- Chrome 和 Safari 的数据互不影响
+- 普通窗口和无痕窗口的数据互不影响
+- Codespaces 预览网址和正式 GitHub Pages 网址的数据互不影响
+
+“已自动保存”表示数据已经保存在当前浏览器中，并不表示已经上传到云端。
+
+## 19. 导出项目
+
+点击顶部的“导出项目”，浏览器会下载一个 JSON 文件。
+
+JSON 文件包含：
+
+- 项目名称
+- 舞者信息
+- 所有站位和关键帧
+- BPM
+- 路线设置
+
+建议在完成一段编舞、大幅修改前、更换电脑前或分享给别人前导出。
+
+## 20. 导入项目
+
+点击顶部的“导入项目”，选择之前导出的 JSON 文件。
+
+导入后，当前项目会被导入文件中的内容替换。建议导入前先导出当前项目备份。
+
+音乐文件不会包含在 JSON 中，需要重新选择。
+
+## 21. 新建项目
+
+点击“新建项目”可以重置当前项目。
+
+重要项目请先导出备份。
+
+# 常见问题
+
+## 刷新网页后音乐消失
+
+这是正常行为。音乐只从本地临时读取，刷新后需要重新选择。
+
+## 换电脑后看不到原来的项目
+
+自动保存只存在原设备和浏览器中。请先导出项目，再到新设备导入。
+
+## 其他用户修改项目会影响我吗
+
+不会。当前版本没有云端共享数据库，每位用户的自动存档彼此独立。
+
+## 正式网页会不会每 30 分钟失效
+
+不会。GitHub Pages 正式网页长期在线，不依赖 Codespaces 是否启动。
+
+## 舞者为什么只能移动到固定位置
+
+当前版本启用了 0.5 格吸附，以保持队形整齐并方便描述位置。
+
+## 为什么路线是直线
+
+当前版本使用关键帧之间的线性插值。
+
+需要弯曲路线时，可以增加中间关键帧，例如第 0、2、4、8 拍分别设置经过点。
+
+# 本地开发
+
+安装依赖：
+
+    npm install
+
+启动开发服务器：
+
+    npm run dev
+
+构建正式版本：
+
+    npm run build
+
+构建文件会生成在 dist 目录中。
+
+# 更新 GitHub Pages
+
+修改代码后运行：
+
+    git add .
+    git commit -m "Update dance planner"
+    git push
+
+推送到 main 分支后，GitHub Actions 会自动重新构建并部署网页。
+
+# 技术栈
+
+- React
+- TypeScript
+- Vite
+- React Konva
+- HTML Audio API
+- localStorage
+- GitHub Actions
+- GitHub Pages
+
+# 数据与隐私
+
+当前版本不会自动把舞蹈项目或音乐上传到服务器。
+
+项目数据默认保存在用户自己的浏览器中。用户选择的音乐文件也只在本地浏览器中读取。
+"""
+
+path = Path("/mnt/data/README.md")
+path.write_text(readme, encoding="utf-8")
+print(path)
